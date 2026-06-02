@@ -4,97 +4,69 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Application Name
+    | Nombre de la Aplicación
     |--------------------------------------------------------------------------
-    |
-    | This value is the name of your application, which will be used when the
-    | framework needs to place the application's name in a notification or
-    | other UI elements where an application name needs to be displayed.
-    |
+    | Nombre que se muestra en notificaciones y otros elementos de la interfaz.
     */
-
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'AgroContreras'),
 
     /*
     |--------------------------------------------------------------------------
-    | Application Environment
+    | Entorno de la Aplicación
     |--------------------------------------------------------------------------
-    |
-    | This value determines the "environment" your application is currently
-    | running in. This may determine how you prefer to configure various
-    | services the application utilizes. Set this in your ".env" file.
-    |
+    | Define el entorno actual: local, staging o production.
+    | Se configura en el archivo .env
     */
-
     'env' => env('APP_ENV', 'production'),
 
     /*
     |--------------------------------------------------------------------------
-    | Application Debug Mode
+    | Modo de Depuración (Debug)
     |--------------------------------------------------------------------------
-    |
-    | When your application is in debug mode, detailed error messages with
-    | stack traces will be shown on every error that occurs within your
-    | application. If disabled, a simple generic error page is shown.
-    |
+    | En modo debug se muestran mensajes de error detallados con traza.
+    | Desactivarlo en producción para mostrar solo una página de error genérica.
     */
-
     'debug' => (bool) env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
-    | Application URL
+    | URL de la Aplicación
     |--------------------------------------------------------------------------
-    |
-    | This URL is used by the console to properly generate URLs when using
-    | the Artisan command line tool. You should set this to the root of
-    | the application so that it's available within Artisan commands.
-    |
+    | URL raíz usada por Artisan para generar URLs correctas.
+    | Configurar en .env: APP_URL=http://localhost/agrocontreras
     */
-
     'url' => env('APP_URL', 'http://localhost'),
 
     /*
     |--------------------------------------------------------------------------
-    | Application Timezone
+    | Zona Horaria
     |--------------------------------------------------------------------------
-    |
-    | Here you may specify the default timezone for your application, which
-    | will be used by the PHP date and date-time functions. The timezone
-    | is set to "UTC" by default as it is suitable for most use cases.
-    |
+    | Zona horaria por defecto de la aplicación.
+    | Se usa en funciones de fecha y hora de PHP.
+    | América/Lima = Perú (UTC-5)
     */
-
-    'timezone' => 'UTC',
+    'timezone' => 'America/Lima',
 
     /*
     |--------------------------------------------------------------------------
-    | Application Locale Configuration
+    | Configuración de Idioma (Locale)
     |--------------------------------------------------------------------------
-    |
-    | The application locale determines the default locale that will be used
-    | by Laravel's translation / localization methods. This option can be
-    | set to any locale for which you plan to have translation strings.
-    |
+    | Idioma por defecto para traducciones y métodos de localización de Laravel.
     */
+    'locale' => env('APP_LOCALE', 'es'),
 
-    'locale' => env('APP_LOCALE', 'en'),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'es'),
 
-    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
-
-    'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
+    'faker_locale' => env('APP_FAKER_LOCALE', 'es_PE'),
 
     /*
     |--------------------------------------------------------------------------
-    | Encryption Key
+    | Clave de Cifrado
     |--------------------------------------------------------------------------
-    |
-    | This key is utilized by Laravel's encryption services and should be set
-    | to a random, 32 character string to ensure that all encrypted values
-    | are secure. You should do this prior to deploying the application.
-    |
+    | Clave usada por los servicios de cifrado de Laravel.
+    | Debe ser una cadena aleatoria de 32 caracteres.
+    | Generarla con: php artisan key:generate
     */
-
     'cipher' => 'AES-256-CBC',
 
     'key' => env('APP_KEY'),
@@ -107,20 +79,37 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Maintenance Mode Driver
+    | Modo Mantenimiento
     |--------------------------------------------------------------------------
-    |
-    | These configuration options determine the driver used to determine and
-    | manage Laravel's "maintenance mode" status. The "cache" driver will
-    | allow maintenance mode to be controlled across multiple machines.
-    |
-    | Supported drivers: "file", "cache"
-    |
+    | Controlador que determina si la aplicación está en mantenimiento.
+    | Drivers disponibles: "file", "cache"
     */
-
     'maintenance' => [
         'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
-        'store' => env('APP_MAINTENANCE_STORE', 'database'),
+        'store'  => env('APP_MAINTENANCE_STORE', 'database'),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Datos del Emisor — Comprobantes Electrónicos SUNAT
+    |--------------------------------------------------------------------------
+    | Información de la empresa emisora para generar comprobantes electrónicos
+    | en formato SUNAT (Perú).
+    |
+    | IMPORTANTE: Completar con los datos reales antes de emitir en producción.
+    | Se recomienda poner los valores en el archivo .env y leerlos con env().
+    |
+    | Ejemplo en .env:
+    |   EMISOR_RUC=20123456789
+    |   EMISOR_NOMBRE=AGROCONTRERAS S.A.C.
+    */
+    'emisor_ruc'       => env('EMISOR_RUC',       '20xxxxxxxxx'),
+    'emisor_nombre'    => env('EMISOR_NOMBRE',     'AGROCONTRERAS S.A.C.'),
+    'emisor_ubigeo'    => env('EMISOR_UBIGEO',     '140101'),
+    'emisor_direccion' => env('EMISOR_DIRECCION',  'Tu dirección completa'),
+    'emisor_dpto'      => env('EMISOR_DPTO',       'LAMBAYEQUE'),
+    'emisor_prov'      => env('EMISOR_PROV',       'CHICLAYO'),
+    'emisor_dist'      => env('EMISOR_DIST',       'CHICLAYO'),
+    'emisor_telefono'  => env('EMISOR_TELEFONO',   '074-000000'),
 
 ];
